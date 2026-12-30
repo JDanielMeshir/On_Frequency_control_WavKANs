@@ -204,10 +204,6 @@ The authors gratefully acknowledge the Data Analysis and Supercomputing Center (
 Corresponding author  
 Email: [juan.meshir2900@alumnos.udg.mx](mailto:juan.meshir2900@alumnos.udg.mx)
 
-## License
-
-No license is specified in this README. Add a `LICENSE` file if you intend to define permissions for reuse, modification, and distribution of the code.
-=======
 # Reproducing the Wav-KAN revision
 
 The section, figure and table numbers refer to the marked manuscript. Use a clean working copy so regenerated outputs do not overwrite archived measurements. No network training is required for the first group of checks.
