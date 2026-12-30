@@ -16,8 +16,8 @@ Many neural networks exhibit *spectral bias*: under common architectures and tra
 For the real Morlet feature family considered here,
 
 $$
-\psi_i(x)=\exp\!\left(-\frac{(x-T_i)^2}{2S_i^2}\right)
-\cos\!\left(\frac{b(x-T_i)}{S_i}\right),
+\psi_i(x)=\exp\left(-\frac{(x-T_i)^2}{2S_i^2}\right)
+\cos\left(\frac{b(x-T_i)}{S_i}\right),
 $$
 
 where $S_i>0$ is the scale, $T_i$ is the translation, and $b>0$ controls the mother-wavelet frequency. Its characteristic carrier frequency is approximately $b/S_i$.
