@@ -1,0 +1,2 @@
+architecture,configuration,parameters,median_test_mse,q25_test_mse,q75_test_mse,mean_test_mse,std_test_mse,median_relative_l2
+Deep-Morlet-2D,b=8,30900,0.015524100128317446,0.015365610333421131,0.015647764916145977,0.015594346920564151,0.0005136834982416458,0.5286736051302595

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Frequency Control and Spectral Bias in Wavelet-Based Kolmogorov–Arnold Networks
 
 **Research code and numerical experiments** accompanying the manuscript:
@@ -207,3 +208,40 @@ Email: [juan.meshir2900@alumnos.udg.mx](mailto:juan.meshir2900@alumnos.udg.mx)
 ## License
 
 No license is specified in this README. Add a `LICENSE` file if you intend to define permissions for reuse, modification, and distribution of the code.
+=======
+# Reproducing the Wav-KAN revision
+
+The section, figure and table numbers refer to the marked manuscript. Use a clean working copy so regenerated outputs do not overwrite archived measurements. No network training is required for the first group of checks.
+
+## Spectral and statistical checks
+
+Use Python 3.11 or 3.12 and install NumPy, SciPy, pandas and Matplotlib. From the directory containing this file, run
+
+    python check_geometry.py
+    python domain/compare.py
+    python sweep/sweep.py
+    python sweep/plot.py
+    python check.py
+    python control.py
+    python audit.py
+
+- Section 4.1 and Table 2 use check.py and sweep/features.csv. The script also reports Section 4.2 numerical ranks, effective ranks and thresholded condition numbers. Flow time is normalized by the largest eigenvalue. Zero denotes deterministic Morlet geometry in the seed column.
+- Section 4.2 and Figure 11 use check_geometry.py and control.py. The latter compares Lemma 2 with trapezoidal integration stored by the Morlet notebook. The quadrature point at b=30 is preserved in the CSV but excluded from the plot because its error exceeds the overlap being measured.
+- Appendix F and Figure 15 use domain/compare.py. Figure 16 uses sweep/sweep.py and sweep/plot.py. The feature files contain reference scales and centers. Each optional init_features.py regenerates the local CSV using PyTorch. The matched Morlet sweep rescales the nominal reference scales before adding the numerical offset.
+- audit.py checks the selected deep-network errors against the five prediction arrays and analytic target, and reports the Morlet paired comparison, block traces and maximum grid errors. The archived CSV files in morlet_publication_results are input data. The deep directory holds the 15 validation runs, histories, selected results, protocol, test grid and predictions.
+
+## Training and figures
+
+Install Jupyter, PyTorch, NumPy, pandas, SciPy, Matplotlib and IPython. Start each notebook with a fresh kernel from the same notebooks directory. Use Run All. The copies here use the full budgets. Smaller smoke tests are unsuitable for publication. Local checkpoints from a different configuration must not be reused. CPU and CUDA paths can differ. The deep run used PyTorch 2.5.1 with CUDA 12.4, as recorded in deep/protocol.json.
+
+| Results | Notebook or input |
+| --- | --- |
+| Section 4.2, Table 3, Figures 2 to 10 and the integration data for Figure 11 | Morlet_sweep.ipynb. Use the diagnostics in its Section 13 for the full NTK with the raw-scale chain rule. Use control.py for the final Figure 11. |
+| Section 4.3, Tables 4 and 5 | Step4_Fair_Baselines_NonOracle.ipynb and Step4_1D_Shannon_only.ipynb |
+| Section 4.4, Table 6 | Step4_2D_Fair_Benchmark_Neurocomputing.ipynb and Step4_2D_Shannon_only.ipynb |
+| Figures 12 and 13 | After the four compact benchmark runs, use WavKAN_benchmark_plots.ipynb and the median_validation outputs. The displayed run ranks third by validation, independently of test performance. |
+| Appendix E, Figure 14 | Shannon notebooks, validation curves over updates |
+| Section 4.5 | Deep_WavKAN_2D.ipynb, independent of compact model training |
+
+Table 1 is a literature comparison. Figure 1 is a schematic from the manuscript source. The original compact checkpoints are not bundled. The CSV files in benchmarks include the selected reconstruction rows and aggregate Shannon scores. The full compact tables in the paper use supplied aggregate summaries. Individual records for every compact model were not preserved here. The comparison rows embedded in the Shannon notebooks are rounded reference summaries, not extra replications. To regenerate all compact scores, run all four training notebooks and combine their unrounded selected test summaries by model. Use the 1D Shannon grid 1, 2, 3, 5, 8 recorded in Shannon_validation.csv. The two-dimensional matched-budget comparison excludes the deep network.
+>>>>>>> 6609557 (docs: Revised version)

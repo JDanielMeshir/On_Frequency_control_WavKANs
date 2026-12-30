@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "widths": [
+    2,
+    100,
+    100,
+    1
+  ],
+  "frequencies": [
+    2,
+    5,
+    8
+  ],
+  "seeds": [
+    42,
+    101,
+    202,
+    303,
+    404
+  ],
+  "updates": 10000,
+  "batch_size": 256,
+  "validate_every": 200,
+  "optimizer": "AdamW",
+  "lr": 0.001,
+  "betas": [
+    0.9,
+    0.999
+  ],
+  "eps": 1e-08,
+  "weight_decay": 0.0,
+  "dtype": "float32",
+  "samples": [
+    2048,
+    2048,
+    16384
+  ],
+  "sobol_seeds": [
+    1701,
+    2701
+  ],
+  "grid_size": 128,
+  "init": "CPU generator 100003+seed, log-uniform scales [0.08,2], centers U[-1,1], amplitude sd 0.01",
+  "batch_seed_offset": 9001,
+  "device": "cuda",
+  "torch_version": "2.5.1+cu124",
+  "hardware": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "cuda": "12.4",
+  "smoke": false
+}

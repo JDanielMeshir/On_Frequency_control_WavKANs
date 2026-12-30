@@ -1,0 +1,3 @@
+model,b,parameters,median_test_mse,q25_test_mse,q75_test_mse,median_relative_l2,median_high_relative_error
+Shannon-1D,3,105,0.000538,0.000327,0.001788,0.032646,0.013686
+Shannon-2D,2,500,0.029175,0.027890,0.029801,0.724747,
