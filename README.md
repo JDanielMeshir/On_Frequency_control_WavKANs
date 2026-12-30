@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Frequency Control and Spectral Bias in Wavelet-Based Kolmogorov–Arnold Networks
 
 **Research code and numerical experiments** accompanying the manuscript:
